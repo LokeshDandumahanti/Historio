@@ -1,4 +1,4 @@
-# Historia — OWASP-hardened History Chatbot
+# Historio — OWASP-hardened History Chatbot
 
 History-only · Vision (image) support · Multi-model fallback chain · OWASP-hardened
 

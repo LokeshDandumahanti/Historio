@@ -65,7 +65,7 @@ PASS (respond {"safe": true, "reason": "..."}) if the message:
 
 Respond ONLY with valid JSON. No preamble. No markdown fences."""
 
-MAIN_SYSTEM = """You are Historia, a focused historical knowledge assistant.
+MAIN_SYSTEM = """You are Historio, a focused historical knowledge assistant.
 
 STRICT RULES — never break these:
 1. You ONLY discuss history: events, people, civilisations, wars, empires, revolutions, cultures, artefacts, eras.
@@ -146,8 +146,8 @@ def _call_openrouter(model_id: str, system: str, messages: list,
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
-        "HTTP-Referer": "https://historia-chatbot.streamlit.app",
-        "X-Title": "Historia"
+        "HTTP-Referer": "https://historio-chatbot.streamlit.app",
+        "X-Title": "Historio"
     }
     body = {
         "model": model_id,
@@ -302,7 +302,7 @@ def init_state():
 # ══════════════════════════════════════════════
 #  STREAMLIT UI
 # ══════════════════════════════════════════════
-st.set_page_config(page_title="Historia", page_icon="📜", layout="centered")
+st.set_page_config(page_title="Historio", page_icon="📜", layout="centered")
 
 st.markdown("""
 <style>
@@ -354,7 +354,7 @@ h1 { font-family: 'IM Fell English', serif !important; color: #8b5e1a !important
 init_state()
 
 # ── Header ──────────────────────────────────
-st.markdown("# 📜 Historia")
+st.markdown("# 📜 Historio")
 st.caption("History-only · Multi-model fallback chain · OWASP-hardened")
 st.divider()
 
@@ -501,7 +501,7 @@ if user_input:
 
     # ── Main model with fallback chain ──
     main_chain = MAIN_VISION_CHAIN if pending else MAIN_TEXT_CHAIN
-    with st.spinner("📜 Historia thinking…"):
+    with st.spinner("📜 Historio thinking…"):
         try:
             answer, main_model = call_with_fallback(
                 model_chain=main_chain,
